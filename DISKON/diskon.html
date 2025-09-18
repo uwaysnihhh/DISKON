@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Diskon</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f4f8;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .hasil {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Kalkulator Diskon</h2>
+    <input type="number" id="harga" placeholder="Masukkan harga awal">
+    <input type="number" id="diskon" placeholder="Masukkan diskon (%)">
+    <button onclick="hitungDiskon()">Hitung</button>
+    <div class="hasil" id="hasil"></div>
+  </div>
+
+  <script>
+    function hitungDiskon() {
+      let harga = parseFloat(document.getElementById("harga").value);
+      let diskon = parseFloat(document.getElementById("diskon").value);
+
+      if (isNaN(harga) || isNaN(diskon)) {
+        document.getElementById("hasil").innerText = "Mohon masukkan angka valid!";
+        return;
+      }
+
+      let potongan = harga * (diskon / 100);
+      let total = harga - potongan;
+
+      document.getElementById("hasil").innerText = 
+        "Harga setelah diskon: Rp " + total.toLocaleString("id-ID");
+    }
+  </script>
+</body>
+</html>
